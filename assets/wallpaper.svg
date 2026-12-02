@@ -28,4 +28,54 @@
   <g font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="14" fill="#2A2A2A" letter-spacing="3">
     <text x="88" y="1036">AUTIL / SWAY</text>
   </g>
+  <g font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="15">
+    <text x="88" y="106" fill="#3A3D41" font-size="13" letter-spacing="3">KEYS</text>
+    <path d="M88 118H560" stroke="#1C1C1C" stroke-width="1"/>
+    <text x="88" y="150" fill="#4A4D52">Super + Enter</text>
+    <text x="340" y="150" fill="#33363A">Terminal</text>
+    <text x="88" y="180" fill="#4A4D52">Super + D</text>
+    <text x="340" y="180" fill="#33363A">Apps</text>
+    <text x="88" y="210" fill="#4A4D52">Super + Shift + Q</text>
+    <text x="340" y="210" fill="#33363A">Close window</text>
+    <text x="88" y="240" fill="#4A4D52">Super + 1 … 0</text>
+    <text x="340" y="240" fill="#33363A">Go to workspace</text>
+    <text x="88" y="270" fill="#4A4D52">Super + Shift + 1 … 0</text>
+    <text x="340" y="270" fill="#33363A">Move to workspace</text>
+    <text x="88" y="300" fill="#4A4D52">Super + H J K L</text>
+    <text x="340" y="300" fill="#33363A">Focus</text>
+    <text x="88" y="330" fill="#4A4D52">Super + Shift + H J K L</text>
+    <text x="340" y="330" fill="#33363A">Move window</text>
+    <text x="88" y="360" fill="#4A4D52">Super + F</text>
+    <text x="340" y="360" fill="#33363A">Fullscreen</text>
+    <text x="88" y="390" fill="#4A4D52">Super + Shift + Space</text>
+    <text x="340" y="390" fill="#33363A">Float</text>
+    <text x="88" y="420" fill="#4A4D52">Super + B / V</text>
+    <text x="340" y="420" fill="#33363A">Split across / down</text>
+    <text x="88" y="450" fill="#4A4D52">Super + S / W / E</text>
+    <text x="340" y="450" fill="#33363A">Stack / tab / split</text>
+    <text x="88" y="480" fill="#4A4D52">Super + R</text>
+    <text x="340" y="480" fill="#33363A">Resize</text>
+    <text x="88" y="510" fill="#4A4D52">Super + -</text>
+    <text x="340" y="510" fill="#33363A">Scratchpad</text>
+    <text x="88" y="540" fill="#4A4D52">Super + Shift + F</text>
+    <text x="340" y="540" fill="#33363A">Files</text>
+    <text x="88" y="570" fill="#4A4D52">Super + Shift + W</text>
+    <text x="340" y="570" fill="#33363A">Browser</text>
+    <text x="88" y="600" fill="#4A4D52">Super + Shift + V</text>
+    <text x="340" y="600" fill="#33363A">Clipboard</text>
+    <text x="88" y="630" fill="#4A4D52">Super + P</text>
+    <text x="340" y="630" fill="#33363A">Displays</text>
+    <text x="88" y="660" fill="#4A4D52">Super + Shift + P</text>
+    <text x="340" y="660" fill="#33363A">Power profile</text>
+    <text x="88" y="690" fill="#4A4D52">Super + Escape</text>
+    <text x="340" y="690" fill="#33363A">Lock</text>
+    <text x="88" y="720" fill="#4A4D52">Super + Shift + E</text>
+    <text x="340" y="720" fill="#33363A">Power menu</text>
+    <text x="88" y="750" fill="#4A4D52">Super + Shift + C</text>
+    <text x="340" y="750" fill="#33363A">Reload</text>
+    <text x="88" y="780" fill="#4A4D52">Print / Shift + Print</text>
+    <text x="340" y="780" fill="#33363A">Screenshot / area</text>
+    <text x="88" y="810" fill="#4A4D52">Super + Shift + /</text>
+    <text x="340" y="810" fill="#33363A">All keys</text>
+  </g>
 </svg>
