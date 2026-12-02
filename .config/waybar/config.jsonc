@@ -26,7 +26,6 @@
         "tray",
         "clock",
         "idle_inhibitor",
-        "custom/lock",
         "custom/logout",
         "custom/poweroff"
     ],
@@ -220,11 +219,6 @@
         },
         "tooltip-format-activated": "Screen lock is off\nClick to turn it back on",
         "tooltip-format-deactivated": "Screen lock is on\nClick to keep the screen awake"
-    },
-    "custom/lock": {
-        "format": "󰌾",
-        "tooltip-format": "Lock",
-        "on-click": "swaylock -f"
     },
     "custom/logout": {
         "format": "󰍃",

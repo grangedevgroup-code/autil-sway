@@ -47,7 +47,7 @@ Log out and pick Sway at the login screen, or run `sway` from a TTY.
 | Swaynag | Confirmation bar before logging out or powering off |
 | Wallpaper | Black SVG with a faint grid and mark |
 
-The bar shows, left to right: workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, Wi-Fi or wired network, Bluetooth, speaker volume, microphone volume, brightness, battery, tray, date and time with seconds, and four buttons: screen lock on/off, lock, log out and power off. Brightness, battery and Bluetooth hide on machines that have none.
+The bar shows, left to right: workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, Wi-Fi or wired network, Bluetooth, speaker volume, microphone volume, brightness, battery, tray, date and time with seconds, and three buttons: screen lock on/off, log out and power off. Brightness, battery and Bluetooth hide on machines that have none.
 
 GPU load comes from `nvidia-smi` on NVIDIA, `gpu_busy_percent` on AMD, and the current clock on Intel.
 
@@ -61,7 +61,7 @@ Clicks on the bar:
 - brightness: scroll to change
 - clock: hover for a calendar
 - cup: turns the idle lock and screen blanking off until you click it again, for videos or presentations
-- lock, log out and power off buttons. Log out and power off ask first. Right click power off for suspend and reboot.
+- log out and power off buttons ask first. Right click power off to lock, suspend or reboot. `Super+Escape` locks.
 
 Icons come from the Nerd Fonts symbols font, which is included in `assets/fonts` with its MIT license and installed to `~/.local/share/fonts/autil-sway`.
 
