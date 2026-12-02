@@ -1,7 +1,7 @@
 mode=drun
 prompt=RUN
-width=560
-lines=10
+width=660
+lines=14
 location=top
 yoffset=120
 insensitive=true
