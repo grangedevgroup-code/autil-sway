@@ -36,6 +36,19 @@ tooltip label {
 
 /* Left side */
 
+#custom-launcher {
+    padding: 0 12px;
+    font-size: 14px;
+    color: @accent;
+    background: @surface;
+    border-right: 1px solid @border;
+}
+
+#custom-launcher:hover {
+    background: @accent;
+    color: @bg;
+}
+
 #workspaces button {
     padding: 0 9px;
     color: @muted;

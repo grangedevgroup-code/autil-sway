@@ -4,6 +4,7 @@
     "height": 30,
     "spacing": 0,
     "modules-left": [
+        "custom/launcher",
         "sway/workspaces",
         "sway/mode",
         "sway/scratchpad",
@@ -29,6 +30,11 @@
         "custom/logout",
         "custom/poweroff"
     ],
+    "custom/launcher": {
+        "format": "󰋜",
+        "tooltip-format": "Apps (Super+D)",
+        "on-click": "~/.config/sway/scripts/launcher"
+    },
     "sway/workspaces": {
         "disable-scroll": true,
         "all-outputs": false,

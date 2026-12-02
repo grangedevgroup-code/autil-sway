@@ -1,0 +1,8 @@
+#!/bin/sh
+# Opens the app launcher from the bar, or closes it when it is already open.
+
+if pkill -x wofi; then
+    exit 0
+fi
+sleep 0.15
+exec wofi --show drun

@@ -47,7 +47,7 @@ Log out and pick Sway at the login screen, or run `sway` from a TTY.
 | Swaynag | Confirmation bar before logging out or powering off |
 | Wallpaper | Black SVG with a faint grid and mark |
 
-The bar shows, left to right: workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, Wi-Fi or wired network, Bluetooth, speaker volume, microphone volume, brightness, battery, tray, date and time with seconds, and three buttons: screen lock on/off, log out and power off. Brightness, battery and Bluetooth hide on machines that have none.
+The bar shows, left to right: a home button that opens the app launcher, workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, Wi-Fi or wired network, Bluetooth, speaker volume, microphone volume, brightness, battery, tray, date and time with seconds, and three buttons: screen lock on/off, log out and power off. Brightness, battery and Bluetooth hide on machines that have none.
 
 GPU load comes from `nvidia-smi` on NVIDIA, `gpu_busy_percent` on AMD, and the current clock on Intel.
 
