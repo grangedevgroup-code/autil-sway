@@ -1,9 +1,8 @@
 mode=drun
 prompt=RUN
 width=660
-lines=14
-location=top
-yoffset=120
+lines=20
+location=center
 insensitive=true
 allow_images=true
 image_size=18
