@@ -8,9 +8,9 @@ fi
 
 label() {
     case "$1" in
-        performance) echo PERF ;;
-        balanced) echo BAL ;;
-        power-saver) echo SAVE ;;
+        performance) echo "<span color='#D5A64A'>󰓅</span> PERF" ;;
+        balanced) echo "<span color='#E8EAED'>󰾅</span> BAL" ;;
+        power-saver) echo "<span color='#9A9FA5'>󰌪</span> SAVE" ;;
         *) echo "$1" ;;
     esac
 }
@@ -22,7 +22,7 @@ available() {
 case "${1:-status}" in
     status)
         current=$(powerprofilesctl get 2>/dev/null) || { printf '{"text":"","class":"none"}\n'; exit 0; }
-        printf '{"text":"PWR %s","tooltip":"Power profile: %s\\nClick to cycle, right click for menu","class":"%s"}\n' \
+        printf '{"text":"%s","tooltip":"Power profile: %s\\nClick to cycle, right click for menu","class":"%s"}\n' \
             "$(label "$current")" "$current" "$current"
         ;;
     cycle)

@@ -6,6 +6,8 @@ start() {
     pgrep -x "$(basename "$1" | cut -c1-15)" >/dev/null 2>&1 || "$@" >/dev/null 2>&1 &
 }
 
+command -v xdg-user-dirs-update >/dev/null 2>&1 && xdg-user-dirs-update
+
 start nm-applet --indicator
 start blueman-applet
 
@@ -25,4 +27,6 @@ done
 if command -v gsettings >/dev/null 2>&1; then
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null
     gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark 2>/dev/null
+    gsettings set org.gnome.desktop.interface cursor-theme Adwaita 2>/dev/null
+    gsettings set org.gnome.desktop.interface cursor-size 24 2>/dev/null
 fi

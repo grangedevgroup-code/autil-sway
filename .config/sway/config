@@ -16,7 +16,7 @@ set $surface #0A0A0A
 set $border  #303030
 set $text    #D5D8DC
 set $muted   #7A7F85
-set $accent  #579BCB
+set $accent  #E8EAED
 set $warn    #D5A64A
 
 ### Look
@@ -27,8 +27,8 @@ default_floating_border pixel 2
 titlebar_border_thickness 2
 titlebar_padding 6 3
 hide_edge_borders --i3 none
-gaps inner 6
-gaps outer 0
+gaps inner 8
+gaps outer 2
 smart_gaps off
 
 # class                 border   background text    indicator child_border
@@ -43,11 +43,28 @@ output * bg ~/.config/sway/wallpaper.png fill $bg
 
 ### Inputs
 
+# Touchpads behave like they do in GNOME and Fedora.
 input type:touchpad {
     tap enabled
+    tap_button_map lrm
+    drag enabled
+    drag_lock disabled
+    natural_scroll enabled
+    scroll_method two_finger
+    click_method clickfinger
     dwt enabled
     middle_emulation enabled
 }
+
+input type:pointer {
+    accel_profile adaptive
+}
+
+# Three finger swipes switch workspaces.
+bindgesture swipe:3:right workspace prev
+bindgesture swipe:3:left workspace next
+
+seat seat0 xcursor_theme Adwaita 24
 
 ### Idle and lock
 
@@ -66,6 +83,10 @@ bindsym $mod+Shift+e exec $scripts/power-menu
 bindsym $mod+Shift+p exec $scripts/power-profile menu
 bindsym $mod+Escape exec swaylock -f
 bindsym $mod+Shift+slash exec $scripts/keys
+bindsym $mod+Shift+f exec thunar
+bindsym $mod+Shift+w exec $scripts/browser
+bindsym $mod+p exec wdisplays
+bindsym $mod+Shift+v exec $scripts/clipboard pick
 bindsym $mod+n exec makoctl dismiss
 bindsym $mod+Shift+n exec makoctl dismiss --all
 
@@ -170,6 +191,8 @@ for_window [app_id="blueman-manager"] floating enable
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="dialog"] floating enable
 for_window [window_type="dialog"] floating enable
+for_window [app_id="wdisplays"] floating enable
+for_window [app_id="imv"] floating enable
 for_window [app_id="autil-float"] floating enable, resize set 900 560
 
 ### Bar
@@ -182,6 +205,7 @@ bar {
 
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_SESSION_TYPE XDG_CURRENT_DESKTOP=sway
 exec mako
+exec $scripts/clipboard watch
 exec $scripts/autostart
 
 # Distro session setup, without distro themes.

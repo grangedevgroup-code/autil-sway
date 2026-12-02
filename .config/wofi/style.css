@@ -13,7 +13,7 @@ window {
 #outer-box {
     padding: 0;
     background-color: #050505;
-    border: 2px solid #579BCB;
+    border: 2px solid #E8EAED;
 }
 
 #input {
@@ -28,7 +28,7 @@ window {
 }
 
 #input:focus {
-    border-bottom: 1px solid #579BCB;
+    border-bottom: 1px solid #E8EAED;
 }
 
 #scroll {
@@ -45,7 +45,7 @@ window {
 }
 
 #entry:selected {
-    background-color: #579BCB;
+    background-color: #E8EAED;
     outline: none;
 }
 

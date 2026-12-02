@@ -1,0 +1,20 @@
+#!/bin/sh
+# Records clipboard history in the background or shows a menu to copy an old entry again.
+
+case "${1:-pick}" in
+    watch)
+        if command -v cliphist >/dev/null 2>&1; then
+            exec wl-paste --watch cliphist store
+        elif command -v clipman >/dev/null 2>&1; then
+            exec wl-paste -t text --watch clipman store
+        fi
+        ;;
+    pick)
+        if command -v cliphist >/dev/null 2>&1; then
+            choice=$(cliphist list | wofi --dmenu --prompt CLIPBOARD --insensitive --width 700 --lines 12 --cache-file /dev/null) || exit 0
+            [ -n "$choice" ] && printf '%s\n' "$choice" | cliphist decode | wl-copy
+        elif command -v clipman >/dev/null 2>&1; then
+            exec clipman pick -t wofi -T"--prompt CLIPBOARD --width 700 --lines 12 --cache-file /dev/null"
+        fi
+        ;;
+esac

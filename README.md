@@ -1,6 +1,6 @@
 # autil-sway
 
-A plain black sway setup with one bar along the top. Square corners, thin borders, one blue accent, no icon fonts.
+A plain black sway setup with one bar along the top. Square corners, thin borders, a near-white accent and small icons.
 
 ![autil-sway](assets/screenshot.png)
 
@@ -26,6 +26,8 @@ The installer:
 - turns on power profiles (power-profiles-daemon, or tuned-ppd on Fedora)
 - reloads sway if you run it from inside a sway session
 
+On Arch it runs `pacman -Syu`, so the system gets updated first, because Arch does not support installing against an old package database.
+
 Run it as your normal user. It asks for sudo when it installs packages. Use `./install.sh --no-packages` to copy only the configs.
 
 On atomic systems (Fedora Sway Atomic and other ostree systems) the installer skips packages and lists any missing commands so you can add them with `rpm-ostree install`.
@@ -36,15 +38,16 @@ Log out and pick Sway at the login screen, or run `sway` from a TTY.
 
 | Part | Config |
 | --- | --- |
-| Sway | Window management, key bindings, 2px square borders, small gaps, idle lock |
-| Waybar | One bar along the top |
+| Sway | Window management, key bindings, 2px square borders, small gaps, idle lock, touchpad setup |
+| Waybar | One bar along the top with icons |
 | Foot | Opaque black terminal |
 | Mako | Notifications in the same colors |
 | Wofi | App launcher on `Super+D` |
-| Swaylock | Black lock screen |
+| Swaylock | Lock screen over the wallpaper |
+| Swaynag | Confirmation bar before logging out or powering off |
 | Wallpaper | Black SVG with a faint grid and mark |
 
-The bar shows, left to right: workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, volume, brightness, battery, tray, date and time with seconds, and a `SYS` power menu. Brightness and battery hide on machines that have none.
+The bar shows, left to right: workspaces, sway mode, scratchpad, window title, then power profile, CPU load and temperature, memory, GPU, disk, network speed, Wi-Fi or wired network, Bluetooth, speaker volume, microphone volume, brightness, battery, tray, date and time with seconds, and four buttons: screen lock on/off, lock, log out and power off. Brightness, battery and Bluetooth hide on machines that have none.
 
 GPU load comes from `nvidia-smi` on NVIDIA, `gpu_busy_percent` on AMD, and the current clock on Intel.
 
@@ -52,11 +55,36 @@ Clicks on the bar:
 
 - power profile: click to cycle, right click for a menu
 - CPU: opens `top`
-- network: opens `nmtui`
-- volume: click to mute, right click for pavucontrol, scroll to change
+- Wi-Fi or network: click to pick a network, right click for connection settings
+- Bluetooth: click for devices, right click to turn it on or off
+- speaker and microphone: click to mute, scroll to change, right click for pavucontrol. Both keep showing their level while muted, with the icon turned amber.
 - brightness: scroll to change
 - clock: hover for a calendar
-- `SYS`: lock, log out, suspend, reboot or shut down
+- cup: turns the idle lock and screen blanking off until you click it again, for videos or presentations
+- lock, log out and power off buttons. Log out and power off ask first. Right click power off for suspend and reboot.
+
+Icons come from the Nerd Fonts symbols font, which is included in `assets/fonts` with its MIT license and installed to `~/.local/share/fonts/autil-sway`.
+
+## Touchpad and mouse
+
+Touchpads work like they do in GNOME and Fedora: tap to click, two finger tap for right click, three finger tap for middle click, tap and drag, natural two finger scrolling, two finger click for right click, and the touchpad is ignored while you type. Swipe left or right with three fingers to change workspace. The cursor is Adwaita at size 24 in every app.
+
+To change any of this, add your own `input` block in `~/.config/sway/config.d/`. `swaymsg -t get_inputs` lists your devices.
+
+## Extra programs
+
+Besides sway and its tools, the installer adds:
+
+- Firefox, unless it is already installed (Firefox ESR on Debian)
+- Thunar file manager with USB mounting, trash and thumbnails (gvfs, tumbler)
+- imv image viewer and mpv video player
+- wdisplays for screen layout and resolution
+- clipboard history (cliphist, or clipman on Fedora)
+- gnome-keyring for saved Wi-Fi and browser passwords
+- upower for battery status
+- blueman and bluez for Bluetooth
+- pavucontrol for audio devices
+- color emoji font, JetBrains Mono and Xwayland for older X11 apps
 
 ## Colors
 
@@ -66,7 +94,7 @@ Clicks on the bar:
 | Surfaces | `#0A0A0A` |
 | Borders | `#303030` |
 | Text | `#D5D8DC` |
-| Accent | `#579BCB` |
+| Accent | `#E8EAED` |
 | Warning | `#D5A64A` |
 
 ## Keys
@@ -91,6 +119,10 @@ Clicks on the bar:
 | `Super+R` | Resize mode |
 | `Super+-` / `Super+Shift+-` | Show / send to scratchpad |
 | `Super+Shift+P` | Power profile menu |
+| `Super+Shift+F` | File manager |
+| `Super+Shift+W` | Web browser |
+| `Super+P` | Display settings |
+| `Super+Shift+V` | Clipboard history |
 | `Super+Shift+E` | Power menu |
 | `Super+Escape` | Lock |
 | `Super+N` / `Super+Shift+N` | Dismiss one / all notifications |

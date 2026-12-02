@@ -1,13 +1,15 @@
 #!/bin/sh
 # Prints GPU load for waybar from nvidia-smi, amdgpu or the Intel frequency.
 
+ICON="<span color='#E8EAED'>󰢮</span>"
+
 if command -v nvidia-smi >/dev/null 2>&1; then
     line=$(nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total,name \
         --format=csv,noheader,nounits 2>/dev/null | head -n 1)
     if [ -n "$line" ]; then
-        echo "$line" | awk -F', ' '{
+        echo "$line" | awk -F', ' -v icon="$ICON" '{
             cls = ($1 >= 90) ? "high" : "normal"
-            printf "{\"text\":\"GPU %d%%\",\"tooltip\":\"%s\\n%d%% load, %d C\\n%d / %d MiB\",\"class\":\"%s\",\"percentage\":%d}\n", $1, $5, $1, $2, $3, $4, cls, $1
+            printf "{\"text\":\"" icon " %d%%\",\"tooltip\":\"%s\\n%d%% load, %d C\\n%d / %d MiB\",\"class\":\"%s\",\"percentage\":%d}\n", $1, $5, $1, $2, $3, $4, cls, $1
         }'
         exit 0
     fi
@@ -18,7 +20,7 @@ for busy in /sys/class/drm/card*/device/gpu_busy_percent; do
     load=$(cat "$busy")
     cls=normal
     [ "$load" -ge 90 ] && cls=high
-    printf '{"text":"GPU %d%%","tooltip":"%d%% load","class":"%s","percentage":%d}\n' "$load" "$load" "$cls" "$load"
+    printf '{"text":"%s %d%%","tooltip":"%d%% load","class":"%s","percentage":%d}\n' "$ICON" "$load" "$load" "$cls" "$load"
     exit 0
 done
 
@@ -34,7 +36,7 @@ for card in /sys/class/drm/card[0-9]; do
     top=$(cat "$max")
     [ "$top" -gt 0 ] || continue
     pct=$((act * 100 / top))
-    printf '{"text":"GPU %dMHz","tooltip":"Intel GPU clock %d of %d MHz","class":"normal","percentage":%d}\n' "$act" "$act" "$top" "$pct"
+    printf '{"text":"%s %dMHz","tooltip":"Intel GPU clock %d of %d MHz","class":"normal","percentage":%d}\n' "$ICON" "$act" "$act" "$top" "$pct"
     exit 0
 done
 

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Asks for confirmation in a swaynag bar before logging out, rebooting or powering off.
+
+case "$1" in
+    logout) message="Log out of this session?"; label="Log out"; action="swaymsg exit" ;;
+    reboot) message="Reboot the computer?"; label="Reboot"; action="systemctl reboot" ;;
+    poweroff) message="Power off the computer?"; label="Power off"; action="systemctl poweroff" ;;
+    *) echo "usage: confirm logout|reboot|poweroff" >&2; exit 2 ;;
+esac
+
+pkill -x swaynag
+exec swaynag -t autil -m "$message" -Z "$label" "$action"

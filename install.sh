@@ -7,7 +7,7 @@ REPO_URL="${AUTIL_SWAY_REPO:-https://github.com/grangedevgroup-code/autil-sway}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 BACKUP_ROOT="$CONFIG_HOME/autil-sway-backup"
-COMPONENTS=(sway waybar foot mako wofi swaylock)
+COMPONENTS=(sway waybar foot mako wofi swaylock swaynag)
 
 INSTALL_PACKAGES=1
 
@@ -98,32 +98,41 @@ install_packages() {
     . /etc/os-release
     local ids=" ${ID:-} ${ID_LIKE:-} "
     local common=(sway swaybg swayidle swaylock waybar foot mako wofi grim slurp wl-clipboard jq
-        brightnessctl playerctl pavucontrol blueman xdg-desktop-portal-wlr xdg-desktop-portal-gtk)
+        brightnessctl playerctl pavucontrol blueman bluez xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+        thunar gvfs tumbler imv mpv wdisplays gnome-keyring upower xdg-user-dirs xdg-utils)
 
     if command -v dnf >/dev/null 2>&1 && [[ $ids == *" fedora "* || $ids == *" rhel "* ]]; then
-        PKGS=("${common[@]}" pulseaudio-utils network-manager-applet NetworkManager-tui polkit-gnome
-            jetbrains-mono-fonts-all libnotify xorg-x11-server-Xwayland)
+        PKGS=("${common[@]}" pulseaudio-utils network-manager-applet NetworkManager-tui lxpolkit
+            jetbrains-mono-fonts-all libnotify xorg-x11-server-Xwayland
+            adwaita-cursor-theme google-noto-color-emoji-fonts clipman)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(tuned-ppd)
+        command -v firefox >/dev/null 2>&1 || PKGS+=(firefox)
         say "Installing packages with dnf"
         install_list $SUDO dnf install -y "${PKGS[@]}"
     elif command -v pacman >/dev/null 2>&1 && [[ $ids == *" arch "* ]]; then
         PKGS=("${common[@]}" libpulse network-manager-applet polkit-gnome ttf-jetbrains-mono libnotify
-            xorg-xwayland)
+            xorg-xwayland bluez-utils adwaita-cursors noto-fonts-emoji cliphist)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
-        say "Installing packages with pacman"
-        install_list $SUDO pacman -S --needed --noconfirm "${PKGS[@]}"
+        command -v firefox >/dev/null 2>&1 || PKGS+=(firefox)
+        say "Updating the system and installing packages with pacman"
+        install_list $SUDO pacman -Syu --needed --noconfirm "${PKGS[@]}"
     elif command -v apt-get >/dev/null 2>&1 && [[ $ids == *" debian "* || $ids == *" ubuntu "* ]]; then
         PKGS=("${common[@]/mako/mako-notifier}" pulseaudio-utils network-manager-gnome lxpolkit
-            fonts-jetbrains-mono libnotify-bin xwayland)
+            fonts-jetbrains-mono libnotify-bin xwayland adwaita-icon-theme fonts-noto-color-emoji cliphist)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
+        if ! command -v firefox >/dev/null 2>&1 && ! command -v firefox-esr >/dev/null 2>&1; then
+            if [ "${ID:-}" = debian ]; then PKGS+=(firefox-esr); else PKGS+=(firefox); fi
+        fi
         say "Installing packages with apt"
         $SUDO apt-get update -qq
         install_list $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${PKGS[@]}"
     elif command -v zypper >/dev/null 2>&1 && [[ $ids == *" suse "* || $ids == *" opensuse "* ]]; then
         PKGS=("${common[@]}" pulseaudio-utils NetworkManager-applet polkit-gnome jetbrains-mono-fonts
-            libnotify-tools xwayland)
+            libnotify-tools xwayland adwaita-icon-theme noto-coloremoji-fonts cliphist swaynag)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
+        command -v firefox >/dev/null 2>&1 || PKGS+=(MozillaFirefox)
         say "Installing packages with zypper"
+        $SUDO zypper --non-interactive refresh >/dev/null || warn "zypper refresh failed"
         install_list $SUDO zypper --non-interactive install "${PKGS[@]}"
     else
         warn "No supported package manager found (dnf, pacman, apt, zypper). Install the packages listed in the README yourself."
@@ -137,6 +146,9 @@ install_packages() {
                 $SUDO systemctl enable --now "$unit.service" >/dev/null 2>&1 || warn "Could not start $unit"
             fi
         done
+        if [ -d /sys/class/bluetooth ] && [ -n "$(ls -A /sys/class/bluetooth 2>/dev/null)" ]; then
+            $SUDO systemctl enable --now bluetooth.service >/dev/null 2>&1 || warn "Could not start bluetooth"
+        fi
     fi
 }
 
@@ -160,6 +172,14 @@ install_configs() {
     cp "$SRC_DIR"/scripts/* "$CONFIG_HOME/sway/scripts/"
     chmod +x "$CONFIG_HOME/sway/scripts/"*
     cp "$SRC_DIR/assets/wallpaper.png" "$SRC_DIR/assets/wallpaper.svg" "$CONFIG_HOME/sway/"
+    sed -i "s|@CONFIG_HOME@|$CONFIG_HOME|g" "$CONFIG_HOME/swaylock/config"
+
+    local fonts="$DATA_HOME/fonts/autil-sway"
+    mkdir -p "$fonts"
+    cp "$SRC_DIR"/assets/fonts/* "$fonts/"
+    if command -v fc-cache >/dev/null 2>&1; then
+        fc-cache -f "$fonts" >/dev/null 2>&1 || true
+    fi
 
     if rmdir "$backup" 2>/dev/null; then
         rmdir "$BACKUP_ROOT" 2>/dev/null || true

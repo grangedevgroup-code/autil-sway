@@ -5,7 +5,7 @@ set -euo pipefail
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_ROOT="$CONFIG_HOME/autil-sway-backup"
-COMPONENTS=(sway waybar foot mako wofi swaylock)
+COMPONENTS=(sway waybar foot mako wofi swaylock swaynag)
 
 latest=""
 if [ -d "$BACKUP_ROOT" ]; then
@@ -18,6 +18,8 @@ for c in "${COMPONENTS[@]}"; do
         cp -a "$latest/$c" "$CONFIG_HOME/$c"
     fi
 done
+
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/autil-sway"
 
 if [ -n "$latest" ]; then
     echo "Restored configs from $latest"

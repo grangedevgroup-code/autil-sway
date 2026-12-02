@@ -5,12 +5,12 @@
 @define-color border #303030;
 @define-color text #D5D8DC;
 @define-color muted #7A7F85;
-@define-color accent #579BCB;
+@define-color accent #E8EAED;
 @define-color warn #D5A64A;
 @define-color crit #C8553D;
 
 * {
-    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-family: "JetBrains Mono", "Symbols Nerd Font", monospace;
     font-size: 12px;
     border: none;
     border-radius: 0;
@@ -34,12 +34,10 @@ tooltip label {
     color: @text;
 }
 
-#workspaces {
-    margin: 0;
-}
+/* Left side */
 
 #workspaces button {
-    padding: 0 10px;
+    padding: 0 9px;
     color: @muted;
     background: transparent;
     border-right: 1px solid @border;
@@ -74,9 +72,11 @@ tooltip label {
 
 #scratchpad,
 #window {
-    padding: 0 12px;
+    padding: 0 10px;
     color: @text;
 }
+
+/* Right side */
 
 #custom-power-profile,
 #cpu,
@@ -85,39 +85,72 @@ tooltip label {
 #custom-gpu,
 #disk,
 #network,
+#bluetooth,
 #pulseaudio,
 #backlight,
 #battery,
 #tray,
-#clock,
-#custom-power {
-    padding: 0 10px;
+#clock {
+    padding: 0 6px;
     color: @text;
+}
+
+/* Thin separators only where a group starts */
+#custom-power-profile,
+#network,
+#pulseaudio:not(.mic),
+#tray,
+#clock,
+#idle_inhibitor {
     border-left: 1px solid @border;
 }
 
+#custom-power-profile {
+    padding-left: 10px;
+}
+
 #temperature {
-    border-left: none;
     padding-left: 0;
     color: @muted;
 }
 
-#network {
-    min-width: 190px;
+#network.speed {
+    color: @muted;
+}
+
+#tray {
+    padding: 0 8px;
 }
 
 #clock {
-    color: @text;
+    padding: 0 10px;
     font-weight: bold;
-    min-width: 170px;
 }
 
-#custom-power-profile.performance {
-    color: @warn;
+#idle_inhibitor,
+#custom-lock,
+#custom-logout,
+#custom-poweroff {
+    padding: 0 9px;
+    font-size: 14px;
+    color: @text;
+    background: @surface;
 }
 
-#custom-power-profile.power-saver {
-    color: @accent;
+#idle_inhibitor:hover,
+#custom-lock:hover,
+#custom-logout:hover {
+    background: @accent;
+    color: @bg;
+}
+
+#custom-poweroff:hover {
+    background: @crit;
+    color: @bg;
+}
+
+#idle_inhibitor.activated {
+    background: #1A1508;
 }
 
 #custom-power-profile.none,
@@ -126,20 +159,16 @@ tooltip label {
     border: none;
 }
 
-#custom-power {
-    background: @surface;
-    color: @accent;
-    font-weight: bold;
-}
-
-#custom-power:hover {
-    background: @accent;
-    color: @bg;
-}
-
 #network.disconnected,
-#pulseaudio.muted {
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled {
     color: @muted;
+}
+
+#pulseaudio:not(.mic).muted,
+#pulseaudio.mic.source-muted {
+    color: @warn;
 }
 
 #cpu.warning,

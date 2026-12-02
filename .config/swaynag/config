@@ -1,0 +1,16 @@
+font=JetBrains Mono 10
+
+[autil]
+edge=top
+background=0A0A0A
+border=303030
+border-bottom=E8EAED
+border-bottom-size=1
+text=D5D8DC
+button-background=050505
+button-text=E8EAED
+button-border-size=1
+button-padding=6
+button-gap=6
+button-dismiss-gap=6
+message-padding=10

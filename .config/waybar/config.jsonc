@@ -3,7 +3,12 @@
     "position": "top",
     "height": 30,
     "spacing": 0,
-    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "sway/window"],
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/scratchpad",
+        "sway/window"
+    ],
     "modules-right": [
         "custom/power-profile",
         "cpu",
@@ -11,15 +16,20 @@
         "memory",
         "custom/gpu",
         "disk",
+        "network#speed",
         "network",
+        "bluetooth",
         "pulseaudio",
+        "pulseaudio#mic",
         "backlight",
         "battery",
         "tray",
         "clock",
-        "custom/power"
+        "idle_inhibitor",
+        "custom/lock",
+        "custom/logout",
+        "custom/poweroff"
     ],
-
     "sway/workspaces": {
         "disable-scroll": true,
         "all-outputs": false,
@@ -36,88 +46,156 @@
     },
     "sway/window": {
         "format": "{title}",
-        "max-length": 70,
-        "icon": false,
+        "max-length": 60,
+        "icon": true,
+        "icon-size": 14,
         "swap-icon-label": false
     },
-
     "custom/power-profile": {
         "exec": "~/.config/sway/scripts/power-profile status",
         "return-type": "json",
         "interval": 30,
         "signal": 8,
+        "escape": false,
         "on-click": "~/.config/sway/scripts/power-profile cycle",
         "on-click-right": "~/.config/sway/scripts/power-profile menu"
     },
     "cpu": {
         "interval": 2,
-        "format": "CPU {usage:>2}%",
-        "states": { "warning": 70, "critical": 90 },
-        "tooltip": true,
+        "format": "<span color='#E8EAED'>󰻠</span> {usage}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
         "on-click": "foot --app-id autil-float -e top"
     },
     "temperature": {
         "interval": 5,
         "critical-threshold": 85,
-        "format": "{temperatureC}C",
-        "format-critical": "{temperatureC}C",
-        "tooltip-format": "CPU temperature {temperatureC} C"
+        "format": "{temperatureC}°",
+        "tooltip-format": "CPU temperature {temperatureC} °C"
     },
     "memory": {
         "interval": 3,
-        "format": "MEM {percentage:>2}%",
+        "format": "<span color='#E8EAED'>󰍛</span> {percentage}%",
         "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
-        "states": { "warning": 75, "critical": 90 }
+        "states": {
+            "warning": 75,
+            "critical": 90
+        }
     },
     "custom/gpu": {
         "exec": "~/.config/sway/scripts/gpu",
         "return-type": "json",
-        "interval": 3
+        "interval": 3,
+        "escape": false
     },
     "disk": {
         "interval": 60,
-        "format": "DSK {percentage_used}%",
-        "tooltip-format": "{path}: {used} / {total} used, {free} free",
-        "states": { "warning": 85, "critical": 95 }
+        "format": "<span color='#E8EAED'>󰋊</span> {percentage_used}%",
+        "tooltip-format": "{path}: {used} of {total} used, {free} free",
+        "states": {
+            "warning": 85,
+            "critical": 95
+        }
+    },
+    "network#speed": {
+        "interval": 2,
+        "format": "<span color='#E8EAED'>󰇚</span> {bandwidthDownBytes} <span color='#E8EAED'>󰕒</span> {bandwidthUpBytes}",
+        "format-disconnected": "",
+        "tooltip-format": "{ifname}\nDown {bandwidthDownBytes}  Up {bandwidthUpBytes}"
     },
     "network": {
-        "interval": 2,
-        "format-wifi": "WIFI {signalStrength}% ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
-        "format-ethernet": "NET ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
-        "format-linked": "NET NO IP",
-        "format-disconnected": "NET OFF",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname} {ipaddr}/{cidr}\nDown {bandwidthDownBytes}  Up {bandwidthUpBytes}",
-        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nDown {bandwidthDownBytes}  Up {bandwidthUpBytes}",
-        "tooltip-format-disconnected": "No network",
-        "on-click": "foot --app-id autil-float -e nmtui"
+        "interval": 5,
+        "format-wifi": "{icon} {essid}",
+        "format-ethernet": "<span color='#E8EAED'>󰈀</span> LAN",
+        "format-linked": "<span color='#E8EAED'>󰈀</span> NO IP",
+        "format-disconnected": "<span color='#7A7F85'>󰤮</span> OFF",
+        "format-disabled": "<span color='#7A7F85'>󰤮</span> OFF",
+        "format-icons": [
+            "<span color='#E8EAED'>󰤟</span>",
+            "<span color='#E8EAED'>󰤢</span>",
+            "<span color='#E8EAED'>󰤥</span>",
+            "<span color='#E8EAED'>󰤨</span>"
+        ],
+        "max-length": 22,
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname} {ipaddr}/{cidr}\nClick to pick a network, right click for settings",
+        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nClick to pick a network, right click for settings",
+        "tooltip-format-disconnected": "Not connected\nClick to pick a network",
+        "on-click": "foot --app-id autil-float -e nmtui connect",
+        "on-click-right": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": "<span color='#E8EAED'>󰂯</span>",
+        "format-off": "<span color='#7A7F85'>󰂲</span>",
+        "format-disabled": "<span color='#7A7F85'>󰂲</span>",
+        "format-connected": "<span color='#E8EAED'>󰂱</span> {num_connections}",
+        "format-no-controller": "",
+        "tooltip-format": "{controller_alias}: {status}\nClick for devices, right click to turn on or off",
+        "tooltip-format-connected": "{controller_alias}: {num_connections} connected\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager",
+        "on-click-right": "~/.config/sway/scripts/bluetooth-toggle"
     },
     "pulseaudio": {
-        "format": "VOL {volume}%",
-        "format-muted": "VOL MUTE",
-        "format-bluetooth": "BT {volume}%",
-        "format-bluetooth-muted": "BT MUTE",
+        "format": "{icon} {volume}%",
+        "format-muted": "<span color='#D5A64A'>󰝟</span> {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-bluetooth-muted": "<span color='#D5A64A'>󰝟</span> {volume}%",
+        "format-icons": {
+            "headphone": "<span color='#E8EAED'>󰋋</span>",
+            "headset": "<span color='#E8EAED'>󰋋</span>",
+            "default": [
+                "<span color='#E8EAED'>󰕿</span>",
+                "<span color='#E8EAED'>󰖀</span>",
+                "<span color='#E8EAED'>󰕾</span>"
+            ]
+        },
         "scroll-step": 5,
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol",
-        "tooltip-format": "{desc}"
+        "tooltip-format": "Output: {desc}\nClick to mute, scroll to change"
+    },
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-muted": "{format_source}",
+        "format-bluetooth": "{format_source}",
+        "format-bluetooth-muted": "{format_source}",
+        "format-source": "<span color='#E8EAED'>󰍬</span> {volume}%",
+        "format-source-muted": "<span color='#D5A64A'>󰍭</span> {volume}%",
+        "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+        "on-click-right": "pavucontrol --tab=4",
+        "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
+        "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%",
+        "tooltip-format": "Microphone\nClick to mute, scroll to change"
     },
     "backlight": {
-        "format": "BRT {percent}%",
+        "format": "<span color='#E8EAED'>󰃟</span> {percent}%",
         "on-scroll-up": "brightnessctl set 5%+",
         "on-scroll-down": "brightnessctl set 5%-"
     },
     "battery": {
         "interval": 30,
-        "states": { "warning": 25, "critical": 10 },
-        "format": "BAT {capacity}%",
-        "format-charging": "CHG {capacity}%",
-        "format-plugged": "AC {capacity}%",
-        "format-full": "BAT FULL",
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "<span color='#E8EAED'>󰂄</span> {capacity}%",
+        "format-plugged": "<span color='#E8EAED'>󰂄</span> {capacity}%",
+        "format-icons": [
+            "<span color='#E8EAED'>󰁺</span>",
+            "<span color='#E8EAED'>󰁼</span>",
+            "<span color='#E8EAED'>󰁾</span>",
+            "<span color='#E8EAED'>󰂀</span>",
+            "<span color='#E8EAED'>󰂂</span>",
+            "<span color='#E8EAED'>󰁹</span>"
+        ],
         "tooltip-format": "{timeTo}\n{power:.1f} W"
     },
     "tray": {
-        "icon-size": 15,
-        "spacing": 8
+        "icon-size": 14,
+        "spacing": 6
     },
     "clock": {
         "interval": 1,
@@ -131,13 +209,33 @@
                 "weekdays": "<span color='#7A7F85'>{}</span>",
                 "weeks": "<span color='#303030'>W{}</span>",
                 "days": "<span color='#D5D8DC'>{}</span>",
-                "today": "<span color='#579BCB'><b>{}</b></span>"
+                "today": "<span color='#E8EAED'><b>{}</b></span>"
             }
         }
     },
-    "custom/power": {
-        "format": "SYS",
-        "tooltip-format": "Lock, logout, suspend, reboot or shut down",
-        "on-click": "~/.config/sway/scripts/power-menu"
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "<span color='#D5A64A'>󰅶</span>",
+            "deactivated": "󰛊"
+        },
+        "tooltip-format-activated": "Screen lock is off\nClick to turn it back on",
+        "tooltip-format-deactivated": "Screen lock is on\nClick to keep the screen awake"
+    },
+    "custom/lock": {
+        "format": "󰌾",
+        "tooltip-format": "Lock",
+        "on-click": "swaylock -f"
+    },
+    "custom/logout": {
+        "format": "󰍃",
+        "tooltip-format": "Log out",
+        "on-click": "~/.config/sway/scripts/confirm logout"
+    },
+    "custom/poweroff": {
+        "format": "󰐥",
+        "tooltip-format": "Power off\nRight click for more",
+        "on-click": "~/.config/sway/scripts/confirm poweroff",
+        "on-click-right": "~/.config/sway/scripts/power-menu"
     }
 }

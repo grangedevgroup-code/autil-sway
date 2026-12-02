@@ -7,7 +7,7 @@ file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
 
 case "${1:-screen}" in
     area)
-        geometry=$(slurp -b '#05050580' -c '#579BCBff' -w 2) || exit 0
+        geometry=$(slurp -b '#05050580' -c '#E8EAEDff' -w 2) || exit 0
         grim -g "$geometry" "$file"
         ;;
     window)

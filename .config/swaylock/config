@@ -8,9 +8,9 @@ inside-ver-color=0a0a0a
 inside-wrong-color=0a0a0a
 ring-color=303030
 ring-clear-color=d5a64a
-ring-ver-color=579bcb
+ring-ver-color=e8eaed
 ring-wrong-color=c8553d
-key-hl-color=579bcb
+key-hl-color=e8eaed
 bs-hl-color=d5a64a
 line-color=00000000
 line-clear-color=00000000
@@ -19,8 +19,10 @@ line-wrong-color=00000000
 separator-color=00000000
 text-color=d5d8dc
 text-clear-color=d5a64a
-text-ver-color=579bcb
+text-ver-color=e8eaed
 text-wrong-color=c8553d
 show-failed-attempts
 ignore-empty-password
 indicator-idle-visible
+image=@CONFIG_HOME@/sway/wallpaper.png
+scaling=fill

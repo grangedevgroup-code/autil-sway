@@ -1,0 +1,10 @@
+#!/bin/sh
+# Opens the default web browser, or the first one installed when none is set.
+
+desktop=$(xdg-settings get default-web-browser 2>/dev/null)
+if [ -n "$desktop" ] && command -v gtk-launch >/dev/null 2>&1; then
+    gtk-launch "${desktop%.desktop}" && exit 0
+fi
+for b in firefox firefox-esr chromium google-chrome; do
+    command -v "$b" >/dev/null 2>&1 && exec "$b"
+done
