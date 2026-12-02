@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-REPO_URL="https://github.com/grangedevgroup-code/autil-sway"
+REPO_URL="${AUTIL_SWAY_REPO:-https://github.com/grangedevgroup-code/autil-sway}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 BACKUP_ROOT="$CONFIG_HOME/autil-sway-backup"
@@ -24,20 +24,27 @@ Usage: install.sh [--no-packages]
 EOF
 }
 
-while [ $# -gt 0 ]; do
-    case "$1" in
+ARGS=("$@")
+for arg in "$@"; do
+    case "$arg" in
         --no-packages) INSTALL_PACKAGES=0 ;;
         -h|--help) usage; exit 0 ;;
-        *) usage; die "Unknown option: $1" ;;
+        *) usage; die "Unknown option: $arg" ;;
     esac
-    shift
 done
 
 [ "$(id -u)" -ne 0 ] || die "Run this as your normal user, not root. It asks for sudo when it needs it."
 
-# Finds the repo next to this script, or fetches it when the script was piped from curl.
-SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd)" || SRC_DIR="$PWD"
-if [ ! -f "$SRC_DIR/.config/sway/config" ]; then
+is_repo() {
+    [ -f "$1/install.sh" ] && [ -f "$1/.config/sway/config" ] && [ -f "$1/assets/wallpaper.png" ] && [ -d "$1/scripts" ]
+}
+
+# Uses the repo this script lives in, or fetches it when the script was piped from curl.
+SRC_DIR=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+    SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+if [ -z "$SRC_DIR" ] || ! is_repo "$SRC_DIR"; then
     dest="$DATA_HOME/autil-sway"
     say "Fetching autil-sway into $dest"
     mkdir -p "$DATA_HOME"
@@ -51,7 +58,8 @@ if [ ! -f "$SRC_DIR/.config/sway/config" ]; then
         mkdir -p "$dest"
         curl -fsSL "$REPO_URL/archive/refs/heads/main.tar.gz" | tar -xz -C "$dest" --strip-components 1
     fi
-    exec bash "$dest/install.sh" "$@"
+    is_repo "$dest" || die "Download of $REPO_URL failed"
+    exec bash "$dest/install.sh" "${ARGS[@]}"
 fi
 
 SUDO=""
@@ -94,25 +102,26 @@ install_packages() {
 
     if command -v dnf >/dev/null 2>&1 && [[ $ids == *" fedora "* || $ids == *" rhel "* ]]; then
         PKGS=("${common[@]}" pulseaudio-utils network-manager-applet NetworkManager-tui polkit-gnome
-            jetbrains-mono-fonts-all libnotify)
+            jetbrains-mono-fonts-all libnotify xorg-x11-server-Xwayland)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(tuned-ppd)
         say "Installing packages with dnf"
         install_list $SUDO dnf install -y "${PKGS[@]}"
     elif command -v pacman >/dev/null 2>&1 && [[ $ids == *" arch "* ]]; then
-        PKGS=("${common[@]}" libpulse network-manager-applet polkit-gnome ttf-jetbrains-mono libnotify)
+        PKGS=("${common[@]}" libpulse network-manager-applet polkit-gnome ttf-jetbrains-mono libnotify
+            xorg-xwayland)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
         say "Installing packages with pacman"
         install_list $SUDO pacman -S --needed --noconfirm "${PKGS[@]}"
     elif command -v apt-get >/dev/null 2>&1 && [[ $ids == *" debian "* || $ids == *" ubuntu "* ]]; then
         PKGS=("${common[@]/mako/mako-notifier}" pulseaudio-utils network-manager-gnome lxpolkit
-            fonts-jetbrains-mono libnotify-bin)
+            fonts-jetbrains-mono libnotify-bin xwayland)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
         say "Installing packages with apt"
         $SUDO apt-get update -qq
         install_list $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${PKGS[@]}"
     elif command -v zypper >/dev/null 2>&1 && [[ $ids == *" suse "* || $ids == *" opensuse "* ]]; then
         PKGS=("${common[@]}" pulseaudio-utils NetworkManager-applet polkit-gnome jetbrains-mono-fonts
-            libnotify-tools)
+            libnotify-tools xwayland)
         command -v powerprofilesctl >/dev/null 2>&1 || PKGS+=(power-profiles-daemon)
         say "Installing packages with zypper"
         install_list $SUDO zypper --non-interactive install "${PKGS[@]}"
@@ -132,13 +141,12 @@ install_packages() {
 }
 
 install_configs() {
-    local stamp backup c
-    stamp="$(date +%Y%m%d-%H%M%S)"
-    backup="$BACKUP_ROOT/$stamp"
+    local backup c
+    backup="$BACKUP_ROOT/$(date +%Y%m%d-%H%M%S-%N)"
+    mkdir -p "$backup"
 
     for c in "${COMPONENTS[@]}"; do
-        if [ -e "$CONFIG_HOME/$c" ]; then
-            mkdir -p "$backup"
+        if [ -e "$CONFIG_HOME/$c" ] || [ -L "$CONFIG_HOME/$c" ]; then
             mv "$CONFIG_HOME/$c" "$backup/$c"
         fi
         cp -r "$SRC_DIR/.config/$c" "$CONFIG_HOME/$c"
@@ -153,9 +161,24 @@ install_configs() {
     chmod +x "$CONFIG_HOME/sway/scripts/"*
     cp "$SRC_DIR/assets/wallpaper.png" "$SRC_DIR/assets/wallpaper.svg" "$CONFIG_HOME/sway/"
 
-    if [ -d "$backup" ]; then
+    if rmdir "$backup" 2>/dev/null; then
+        rmdir "$BACKUP_ROOT" 2>/dev/null || true
+    else
         say "Old configs moved to $backup"
     fi
+}
+
+# Picks the foot color section name that the installed foot accepts.
+fix_foot_colors() {
+    local ini="$CONFIG_HOME/foot/foot.ini"
+    command -v foot >/dev/null 2>&1 || return 0
+    foot --check-config -c "$ini" >/dev/null 2>&1 && return 0
+    if grep -q '^\[colors-dark\]$' "$ini"; then
+        sed -i 's/^\[colors-dark\]$/[colors]/' "$ini"
+    else
+        sed -i 's/^\[colors\]$/[colors-dark]/' "$ini"
+    fi
+    foot --check-config -c "$ini" >/dev/null 2>&1 || warn "foot reports a problem with $ini"
 }
 
 check_commands() {
@@ -173,6 +196,7 @@ if [ "$INSTALL_PACKAGES" -eq 1 ]; then
     install_packages
 fi
 install_configs
+fix_foot_colors
 check_commands
 
 if [ -n "${SWAYSOCK:-}" ] && command -v swaymsg >/dev/null 2>&1; then

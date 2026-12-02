@@ -76,7 +76,6 @@
     },
     "disk": {
         "interval": 60,
-        "path": "/",
         "format": "DSK {percentage_used}%",
         "tooltip-format": "{path}: {used} / {total} used, {free} free",
         "states": { "warning": 85, "critical": 95 }

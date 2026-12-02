@@ -180,11 +180,12 @@ bar {
 
 ### Startup
 
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_SESSION_TYPE XDG_CURRENT_DESKTOP=sway
 exec mako
 exec $scripts/autostart
 
-include /etc/sway/config.d/*
+# Distro session setup, without distro themes.
+include /etc/sway/config.d/*systemd*
 
 # Local changes go in config.d so reinstalling keeps them.
 include ~/.config/sway/config.d/*

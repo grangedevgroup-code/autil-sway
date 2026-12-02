@@ -14,8 +14,8 @@ fi
 
 for c in "${COMPONENTS[@]}"; do
     rm -rf "${CONFIG_HOME:?}/$c"
-    if [ -n "$latest" ] && [ -e "$latest/$c" ]; then
-        cp -r "$latest/$c" "$CONFIG_HOME/$c"
+    if [ -n "$latest" ] && { [ -e "$latest/$c" ] || [ -L "$latest/$c" ]; }; then
+        cp -a "$latest/$c" "$CONFIG_HOME/$c"
     fi
 done
 
