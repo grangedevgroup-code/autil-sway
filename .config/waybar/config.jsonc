@@ -46,7 +46,7 @@
     },
     "sway/window": {
         "format": "{title}",
-        "max-length": 60,
+        "max-length": 40,
         "icon": true,
         "icon-size": 14,
         "swap-icon-label": false
@@ -107,7 +107,7 @@
     },
     "network": {
         "interval": 5,
-        "format-wifi": "{icon} {essid}",
+        "format-wifi": "{icon} {essid} {signalStrength}%",
         "format-ethernet": "<span color='#E8EAED'>󰈀</span> LAN",
         "format-linked": "<span color='#E8EAED'>󰈀</span> NO IP",
         "format-disconnected": "<span color='#7A7F85'>󰤮</span> OFF",
@@ -118,7 +118,6 @@
             "<span color='#E8EAED'>󰤥</span>",
             "<span color='#E8EAED'>󰤨</span>"
         ],
-        "max-length": 22,
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname} {ipaddr}/{cidr}\nClick to pick a network, right click for settings",
         "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nClick to pick a network, right click for settings",
         "tooltip-format-disconnected": "Not connected\nClick to pick a network",
