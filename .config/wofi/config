@@ -1,0 +1,12 @@
+mode=drun
+prompt=RUN
+width=560
+lines=10
+location=top
+yoffset=120
+insensitive=true
+allow_images=true
+image_size=18
+hide_scroll=true
+no_actions=true
+term=foot

@@ -1,0 +1,48 @@
+#!/bin/sh
+# Reads, cycles or picks the power profile through powerprofilesctl.
+
+if ! command -v powerprofilesctl >/dev/null 2>&1; then
+    [ "$1" = status ] && printf '{"text":"","class":"none"}\n'
+    exit 0
+fi
+
+label() {
+    case "$1" in
+        performance) echo PERF ;;
+        balanced) echo BAL ;;
+        power-saver) echo SAVE ;;
+        *) echo "$1" ;;
+    esac
+}
+
+available() {
+    powerprofilesctl list 2>/dev/null | sed -n 's/^[ *]*\([a-z-]*\):$/\1/p'
+}
+
+case "${1:-status}" in
+    status)
+        current=$(powerprofilesctl get 2>/dev/null) || { printf '{"text":"","class":"none"}\n'; exit 0; }
+        printf '{"text":"PWR %s","tooltip":"Power profile: %s\\nClick to cycle, right click for menu","class":"%s"}\n' \
+            "$(label "$current")" "$current" "$current"
+        ;;
+    cycle)
+        current=$(powerprofilesctl get)
+        # shellcheck disable=SC2046
+        set -- $(available)
+        first=$1
+        next=""
+        while [ $# -gt 0 ]; do
+            if [ "$1" = "$current" ]; then
+                next=${2:-$first}
+                break
+            fi
+            shift
+        done
+        powerprofilesctl set "${next:-$first}"
+        pkill -RTMIN+8 waybar
+        ;;
+    menu)
+        choice=$(available | wofi --dmenu --prompt POWER --insensitive --lines 4 --width 260 --cache-file /dev/null)
+        [ -n "$choice" ] && powerprofilesctl set "$choice" && pkill -RTMIN+8 waybar
+        ;;
+esac

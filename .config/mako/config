@@ -1,0 +1,27 @@
+# autil-sway mako
+
+font=JetBrains Mono 10
+background-color=#0A0A0AF5
+text-color=#D5D8DC
+border-color=#303030
+border-size=2
+border-radius=0
+padding=10,12
+margin=8
+width=380
+height=160
+anchor=top-right
+default-timeout=6000
+max-visible=5
+layer=overlay
+format=<b>%s</b>\n%b
+
+[urgency=low]
+text-color=#9A9FA5
+
+[urgency=high]
+border-color=#D5A64A
+default-timeout=0
+
+[app-name=screenshot]
+border-color=#579BCB

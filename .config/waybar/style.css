@@ -1,0 +1,163 @@
+/* autil-sway waybar */
+
+@define-color bg #050505;
+@define-color surface #0A0A0A;
+@define-color border #303030;
+@define-color text #D5D8DC;
+@define-color muted #7A7F85;
+@define-color accent #579BCB;
+@define-color warn #D5A64A;
+@define-color crit #C8553D;
+
+* {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: @bg;
+    color: @text;
+    border-bottom: 1px solid @border;
+}
+
+tooltip {
+    background: @surface;
+    border: 1px solid @border;
+}
+
+tooltip label {
+    color: @text;
+}
+
+#workspaces {
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: @muted;
+    background: transparent;
+    border-right: 1px solid @border;
+}
+
+#workspaces button:hover {
+    background: @surface;
+    color: @text;
+}
+
+#workspaces button.visible {
+    color: @text;
+}
+
+#workspaces button.focused {
+    background: @accent;
+    color: @bg;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: @warn;
+    color: @bg;
+}
+
+#mode {
+    padding: 0 10px;
+    background: @warn;
+    color: @bg;
+    font-weight: bold;
+}
+
+#scratchpad,
+#window {
+    padding: 0 12px;
+    color: @text;
+}
+
+#custom-power-profile,
+#cpu,
+#temperature,
+#memory,
+#custom-gpu,
+#disk,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray,
+#clock,
+#custom-power {
+    padding: 0 10px;
+    color: @text;
+    border-left: 1px solid @border;
+}
+
+#temperature {
+    border-left: none;
+    padding-left: 0;
+    color: @muted;
+}
+
+#network {
+    min-width: 190px;
+}
+
+#clock {
+    color: @text;
+    font-weight: bold;
+    min-width: 170px;
+}
+
+#custom-power-profile.performance {
+    color: @warn;
+}
+
+#custom-power-profile.power-saver {
+    color: @accent;
+}
+
+#custom-power-profile.none,
+#custom-gpu.none {
+    padding: 0;
+    border: none;
+}
+
+#custom-power {
+    background: @surface;
+    color: @accent;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background: @accent;
+    color: @bg;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#cpu.warning,
+#memory.warning,
+#disk.warning,
+#battery.warning,
+#custom-gpu.high {
+    color: @warn;
+}
+
+#cpu.critical,
+#memory.critical,
+#disk.critical,
+#temperature.critical,
+#battery.critical:not(.charging) {
+    color: @crit;
+}
+
+#tray > .needs-attention {
+    background: @warn;
+}

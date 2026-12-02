@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="3840" height="2160">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#0B0B0B" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.72" cy="0.55" r="0.75">
+      <stop offset="0" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#050505"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#fade)"/>
+  <g fill="#121212">
+    <polygon points="1392,300 1428,300 1660,780 1600,780 1410,388 1220,780 1160,780"/>
+    <polygon points="1410,520 1530,780 1290,780"/>
+    <rect x="1160" y="812" width="500" height="10"/>
+  </g>
+  <g fill="#050505">
+    <polygon points="1410,640 1468,760 1352,760"/>
+  </g>
+  <g stroke="#262626" stroke-width="2" fill="none">
+    <path d="M40 72V40H72"/>
+    <path d="M1880 72V40H1848"/>
+    <path d="M40 1008V1040H72"/>
+    <path d="M1880 1008V1040H1848"/>
+  </g>
+  <g font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="14" fill="#2A2A2A" letter-spacing="3">
+    <text x="88" y="1036">AUTIL / SWAY</text>
+  </g>
+</svg>

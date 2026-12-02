@@ -1,0 +1,144 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "sway/window"],
+    "modules-right": [
+        "custom/power-profile",
+        "cpu",
+        "temperature",
+        "memory",
+        "custom/gpu",
+        "disk",
+        "network",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "tray",
+        "clock",
+        "custom/power"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{name}"
+    },
+    "sway/mode": {
+        "format": "{}"
+    },
+    "sway/scratchpad": {
+        "format": "SCR {count}",
+        "show-empty": false,
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 70,
+        "icon": false,
+        "swap-icon-label": false
+    },
+
+    "custom/power-profile": {
+        "exec": "~/.config/sway/scripts/power-profile status",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 8,
+        "on-click": "~/.config/sway/scripts/power-profile cycle",
+        "on-click-right": "~/.config/sway/scripts/power-profile menu"
+    },
+    "cpu": {
+        "interval": 2,
+        "format": "CPU {usage:>2}%",
+        "states": { "warning": 70, "critical": 90 },
+        "tooltip": true,
+        "on-click": "foot --app-id autil-float -e top"
+    },
+    "temperature": {
+        "interval": 5,
+        "critical-threshold": 85,
+        "format": "{temperatureC}C",
+        "format-critical": "{temperatureC}C",
+        "tooltip-format": "CPU temperature {temperatureC} C"
+    },
+    "memory": {
+        "interval": 3,
+        "format": "MEM {percentage:>2}%",
+        "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+        "states": { "warning": 75, "critical": 90 }
+    },
+    "custom/gpu": {
+        "exec": "~/.config/sway/scripts/gpu",
+        "return-type": "json",
+        "interval": 3
+    },
+    "disk": {
+        "interval": 60,
+        "path": "/",
+        "format": "DSK {percentage_used}%",
+        "tooltip-format": "{path}: {used} / {total} used, {free} free",
+        "states": { "warning": 85, "critical": 95 }
+    },
+    "network": {
+        "interval": 2,
+        "format-wifi": "WIFI {signalStrength}% ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-ethernet": "NET ↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "format-linked": "NET NO IP",
+        "format-disconnected": "NET OFF",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname} {ipaddr}/{cidr}\nDown {bandwidthDownBytes}  Up {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nDown {bandwidthDownBytes}  Up {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "No network",
+        "on-click": "foot --app-id autil-float -e nmtui"
+    },
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "VOL MUTE",
+        "format-bluetooth": "BT {volume}%",
+        "format-bluetooth-muted": "BT MUTE",
+        "scroll-step": 5,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "{desc}"
+    },
+    "backlight": {
+        "format": "BRT {percent}%",
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 25, "critical": 10 },
+        "format": "BAT {capacity}%",
+        "format-charging": "CHG {capacity}%",
+        "format-plugged": "AC {capacity}%",
+        "format-full": "BAT FULL",
+        "tooltip-format": "{timeTo}\n{power:.1f} W"
+    },
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+    "clock": {
+        "interval": 1,
+        "format": "{:%a %d %b  %H:%M:%S}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<span color='#D5D8DC'><b>{}</b></span>",
+                "weekdays": "<span color='#7A7F85'>{}</span>",
+                "weeks": "<span color='#303030'>W{}</span>",
+                "days": "<span color='#D5D8DC'>{}</span>",
+                "today": "<span color='#579BCB'><b>{}</b></span>"
+            }
+        }
+    },
+    "custom/power": {
+        "format": "SYS",
+        "tooltip-format": "Lock, logout, suspend, reboot or shut down",
+        "on-click": "~/.config/sway/scripts/power-menu"
+    }
+}

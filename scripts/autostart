@@ -1,0 +1,28 @@
+#!/bin/sh
+# Starts the tray applets and polkit agent that are installed.
+
+start() {
+    command -v "$1" >/dev/null 2>&1 || return 1
+    pgrep -x "$(basename "$1" | cut -c1-15)" >/dev/null 2>&1 || "$@" >/dev/null 2>&1 &
+}
+
+start nm-applet --indicator
+start blueman-applet
+
+for agent in \
+    /usr/libexec/polkit-gnome-authentication-agent-1 \
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 \
+    /usr/libexec/xfce-polkit \
+    /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1 \
+    /usr/libexec/kf6/polkit-kde-authentication-agent-1 \
+    lxpolkit; do
+    if [ -x "$agent" ] || command -v "$agent" >/dev/null 2>&1; then
+        "$agent" >/dev/null 2>&1 &
+        break
+    fi
+done
+
+if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null
+    gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark 2>/dev/null
+fi

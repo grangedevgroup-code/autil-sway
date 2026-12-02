@@ -1,0 +1,23 @@
+#!/bin/sh
+# Takes a screen, area or window screenshot, saves it and copies it.
+
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "${1:-screen}" in
+    area)
+        geometry=$(slurp -b '#05050580' -c '#579BCBff' -w 2) || exit 0
+        grim -g "$geometry" "$file"
+        ;;
+    window)
+        geometry=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -n 1)
+        grim -g "$geometry" "$file"
+        ;;
+    *)
+        grim "$file"
+        ;;
+esac || exit 1
+
+command -v wl-copy >/dev/null 2>&1 && wl-copy --type image/png < "$file"
+notify-send -a screenshot "Screenshot saved" "$file" 2>/dev/null || true
